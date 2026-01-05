@@ -1,0 +1,31 @@
+plant_id,english_name,urdu_name,scientific_name,plant_type,min_temp,max_temp,min_ph,max_ph,min_moisture,season,region,soil_type,sunlight_hours
+1,Wheat,گندم,Triticum aestivum,Cereal,10,25,6.0,7.5,40,Rabi,Punjab;Sindh,Loamy,6-8
+2,Rice,چاول,Oryza sativa,Cereal,20,35,5.0,6.5,70,Kharif,Punjab;Sindh,Clayey,8-10
+3,Cotton,کپاس,Gossypium hirsutum,Cash Crop,25,35,6.5,7.5,60,Kharif,Punjab;Sindh,Loamy,8-10
+4,Sugarcane,گنا,Saccharum officinarum,Cash Crop,20,30,6.0,7.0,75,Year-round,Punjab;Sindh,Loamy,8-10
+5,Maize,مکئی,Zea mays,Cereal,15,30,6.0,7.0,65,Kharif,Punjab;KPK,Well-drained,8-10
+6,Mango,آم,Mangifera indica,Fruit Tree,25,35,6.0,7.0,60,Summer,Punjab;Sindh,Deep Loamy,6-8
+7,Orange,کینو,Citrus sinensis,Fruit Tree,15,25,6.0,6.5,65,Winter,Punjab;KPK,Well-drained,6-8
+8,Guava,امرود,Psidium guajava,Fruit Tree,20,30,6.5,7.5,60,Year-round,All,Loamy,6-8
+9,Date Palm,کھجور,Phoenix dactylifera,Fruit Tree,30,45,7.0,8.5,40,Year-round,Sindh;Balochistan,Sandy,8-10
+10,Tomato,ٹماٹر,Solanum lycopersicum,Vegetable,18,30,6.0,6.8,70,Winter,All,Loamy,6-8
+11,Potato,آلو,Solanum tuberosum,Vegetable,15,25,5.0,6.5,70,Rabi,Punjab;KPK,Sandy Loam,6-8
+12,Onion,پیاز,Allium cepa,Vegetable,13,25,6.0,7.0,65,Rabi,Punjab;Sindh,Fertile Loam,6-8
+13,Spinach,پالک,Spinacia oleracea,Vegetable,10,20,6.5,7.0,75,Winter,All,Rich Organic,4-6
+14,Okra,بھنڈی,Abelmoschus esculentus,Vegetable,20,35,6.0,6.8,65,Summer,All,Well-drained,6-8
+15,Brinjal,بینگن,Solanum melongena,Vegetable,20,30,6.0,6.8,70,Summer,All,Loamy,6-8
+16,Chili,مرچ,Capsicum annuum,Vegetable,20,30,6.0,6.8,60,Summer,All,Loamy,6-8
+17,Cucumber,کھیرا,Cucumis sativus,Vegetable,20,30,6.0,6.8,75,Summer,All,Fertile Loam,6-8
+18,Carrot,گاجر,Daucus carota,Vegetable,10,20,6.0,7.0,70,Winter,All,Sandy Loam,6-8
+19,Radish,مولی,Raphanus sativus,Vegetable,10,20,6.0,7.0,65,Winter,All,Loamy,6-8
+20,Mint,پودینہ,Mentha,Herb,15,30,6.5,7.0,80,Year-round,All,Moist Soil,4-6
+21,Coriander,دھنیا,Coriandrum sativum,Herb,15,25,6.0,6.8,70,Winter,All,Loamy,4-6
+22,Rose,گلاب,Rosa,Flower,15,28,5.5,6.5,50,Year-round,All,Loamy,6-8
+23,Jasmine,چمیلی,Jasminum,Flower,20,35,6.0,7.0,55,Summer,All,Well-drained,4-6
+24,Sunflower,سورج مکھی,Helianthus annuus,Flower,20,30,6.0,7.5,45,Summer,All,Loamy,8-10
+25,Marigold,گیندا,Tagetes,Flower,10,25,6.2,7.0,40,Winter,All,Well-drained,6-8
+26,Motia,موتیا,Jasminum sambac,Flower,18,30,6.0,6.8,60,Summer,Punjab;Sindh,Fertile,4-6
+27,Bela,بیلا,Cestrum nocturnum,Flower,20,32,6.0,6.8,55,Summer,Punjab;Sindh,Loamy,4-6
+28,Lily,سوسن,Lilium,Flower,15,25,6.0,6.8,60,Spring,All,Well-drained,4-6
+29,Hibiscus,گڑھل,Hibiscus rosa-sinensis,Flower,20,30,6.0,7.0,50,Summer,All,Loamy,6-8
+30,Bougainvillea,بوگن ویلیا,Bougainvillea,Flower,20,35,6.0,6.8,40,Year-round,All,Well-drained,6-8

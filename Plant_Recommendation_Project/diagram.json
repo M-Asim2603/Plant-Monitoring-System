@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "author": "Muhammad Asim",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -35.26,
+      "left": 182.63,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 0.3, "left": -139.8, "attrs": {} },
+    { "type": "wokwi-soil-moisture-sensor", "id": "soil1", "top": 180, "left": -140, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 113.9, "left": 143.8, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "oled1:GND", "esp:GND.2", "black", [ "v-28.8", "h-96", "v86.4" ] ],
+    [ "oled1:VCC", "esp:3V3", "red", [ "v-19.2", "h-225.64" ] ],
+    [ "oled1:SCL", "esp:22", "green", [ "v-9.6", "h-95.7", "v86.4" ] ],
+    [ "oled1:SDA", "esp:21", "green", [ "h-86.33", "v105.6" ] ],
+    [ "dht1:SDA", "esp:23", "green", [ "h67.3", "v-76.8" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "h-28.8", "v-124.8", "h158.21" ] ],
+    [ "dht1:GND", "esp:GND.2", "black", [ "h19.2", "v-96", "h177.56" ] ],
+    [ "soil1:GND", "esp:GND.3", "black", [ "v0" ] ],
+    [ "soil1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "soil1:SIG", "esp:34", "yellow", [ "v0" ] ],
+    [ "pot1:GND", "esp:GND.2", "black", [ "h-48", "v-153.6" ] ],
+    [ "pot1:SIG", "esp:34", "green", [ "h-211.6", "v-115.2" ] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "h-58.4", "v-153.6" ] ]
+  ],
+  "dependencies": {}
+}

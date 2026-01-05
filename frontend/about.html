@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Plant Recommendation System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #2d5016 0%, #5a7c3a 50%, #8fbc8f 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .dashboard-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .nav-menu {
+            background: linear-gradient(135deg, #5a7c3a 0%, #2d5016 100%);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(45, 80, 22, 0.3);
+        }
+
+        .nav-menu .btn {
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 10px;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu .btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-menu .btn.active {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Section Styles */
+        .section-title {
+            color: #5a7c3a;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #5a7c3a;
+        }
+
+        /* Feature Card Styles */
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #e8f5e8;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(90, 124, 58, 0.2);
+        }
+
+        /* Team Card Styles */
+        .team-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            border: 1px solid #e8f5e8;
+            transition: transform 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(90, 124, 58, 0.2);
+        }
+
+        .team-member {
+            margin-bottom: 1.5rem;
+        }
+
+        .team-member img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            border: 3px solid #5a7c3a;
+        }
+        
+        /* Chatbot Styles */
+        .chatbot-icon {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #5a7c3a 0%, #2d5016 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(45, 80, 22, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .chatbot-icon::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(143, 188, 143, 0.9) 0%, rgba(90, 124, 58, 0.2) 100%);
+            z-index: -1;
+            filter: blur(2px);
+            opacity: 0.9;
+        }
+
+        .chatbot-icon i {
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.25));
+        }
+        
+        .chatbot-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(45, 80, 22, 0.4);
+        }
+        
+        .chatbot-container {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+        }
+        
+        .chatbot-header {
+            background: linear-gradient(135deg, #5a7c3a 0%, #2d5016 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+        
+        .bot-message, .user-message {
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+        
+        .bot-message {
+            background: #e3f2fd;
+            align-self: flex-start;
+        }
+        
+        .user-message {
+            background: #c8e6c9;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+        
+        .chatbot-input {
+            padding: 15px;
+            border-top: 1px solid #dee2e6;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chatbot-input input {
+            flex: 1;
+            border: 1px solid #ced4da;
+            border-radius: 20px;
+            padding: 8px 15px;
+        }
+        
+        .chatbot-input button {
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="dashboard-container">
+            
+            <!-- Header with Navigation -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1><i class="fas fa-info-circle text-success"></i> About AgriMate System</h1>
+                <div>
+                    <span id="userType" class="badge bg-primary"></span>
+                    <span id="username" class="badge bg-secondary"></span>
+                    <button class="btn btn-sm btn-outline-danger ms-2" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Navigation Menu -->
+            <div class="nav-menu">
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-outline-success" onclick="window.location.href='index.html'">
+                        <i class="fas fa-home"></i> Home
+                    </button>
+                    <button type="button" class="btn btn-outline-success" onclick="window.location.href='growth_cycle.html'">
+                        <i class="fas fa-chart-line"></i> Growth Cycle
+                    </button>
+                    <button type="button" class="btn btn-outline-success active" onclick="window.location.href='about.html'">
+                        <i class="fas fa-info-circle"></i> About
+                    </button>
+                    <button type="button" class="btn btn-outline-success" onclick="window.location.href='weekly_schedule.html'">
+                        <i class="fas fa-calendar-week"></i> Weekly Schedule
+                    </button>
+                </div>
+            </div>
+
+            <!-- About Content -->
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="text-center mb-5">
+                        <h3 class="section-title">About Our Project</h3>
+                        <p class="lead">An intelligent plant recommendation system powered by AI to help farmers and gardeners make better decisions.</p>
+                    </div>
+                            
+                            <!-- Features Section -->
+                            <div class="mb-5">
+                                <h4 class="section-title text-center">Key Features</h4>
+                                <div class="feature-card">
+                                    <h5><i class="fas fa-brain" style="color: #5a7c3a;"></i> AI-Powered Recommendations</h5>
+                                    <p>Our system uses advanced machine learning algorithms to analyze environmental conditions and recommend most suitable plants for your specific needs.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <h5><i class="fas fa-thermometer-half" style="color: #5a7c3a;"></i> Environmental Analysis</h5>
+                                    <p>Take into account temperature, humidity, soil moisture, and other environmental factors to provide accurate recommendations.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <h5><i class="fas fa-chart-line" style="color: #5a7c3a;"></i> Growth Tracking</h5>
+                                    <p>Monitor your plants' growth cycles and get personalized care schedules for optimal development.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <h5><i class="fas fa-robot" style="color: #5a7c3a;"></i> AgriMate Chatbot</h5>
+                                    <p>Get instant agricultural advice in Hinglish, including crop prices, farming news, and expert guidance.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- How to Use Section -->
+                            <div class="mb-5">
+                                <h4 class="section-title text-center">How to Use AgriMate</h4>
+                                <div class="feature-card">
+                                    <h5><i class="fas fa-user-plus" style="color: #5a7c3a;"></i> 1. Sign Up/Login</h5>
+                                    <p>Create an account as a Farmer or Gardener, or login to your existing account to access your personalized dashboard.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <h5><i class="fas fa-thermometer-half" style="color: #5a7c3a;"></i> 2. Enter Environmental Data</h5>
+                                    <p>Input your current temperature, humidity, and soil moisture levels. You can use IoT sensors or manual measurements.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <h5><i class="fas fa-leaf" style="color: #5a7c3a;"></i> 3. Get Plant Recommendations</h5>
+                                    <p>Based on your conditions, receive AI-powered plant suggestions with compatibility scores and detailed requirements.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <h5><i class="fas fa-ruler-combined" style="color: #5a7c3a;"></i> 4. Specify Field/Garden Size</h5>
+                                    <p>Enter your cultivation area - farmers use acres, gardeners use square meters or number of pots.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <h5><i class="fas fa-chart-line" style="color: #5a7c3a;"></i> 5. Follow Growth Cycle</h5>
+                                    <p>Get detailed growth stages, timelines, and care instructions for your selected plant throughout its lifecycle.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <h5><i class="fas fa-calendar-week" style="color: #5a7c3a;"></i> 6. Weekly Schedules</h5>
+                                    <p>Receive week-by-week care instructions including watering, fertilizing, and maintenance tasks.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <h5><i class="fas fa-camera" style="color: #5a7c3a;"></i> 7. Track Progress with Photos</h5>
+                                    <p>Upload weekly photos of your plants to get AI analysis of growth progress and health status.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <h5><i class="fas fa-comments" style="color: #5a7c3a;"></i> 8. Chat with AgriMate</h5>
+                                    <p>Ask questions in Hinglish about farming, get crop price updates, weather information, and expert agricultural advice.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Team Section -->
+                            <div class="mb-5">
+                                <h4 class="section-title text-center">Our Team</h4>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="team-member">
+                                            <div class="team-card">
+                                                <i class="fas fa-user fa-3x" style="color: #5a7c3a; margin-bottom: 1rem;"></i>
+                                                <h5>Rana Muhammad Asim</h5>
+                                                <p class="text-muted">AI Expert</p>
+                                                <p>Specializes in AI/ML integration and API development.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="team-member">
+                                            <div class="team-card">
+                                                <i class="fas fa-user fa-3x" style="color: #5a7c3a; margin-bottom: 1rem;"></i>
+                                                <h5>Raheeb Jutt</h5>
+                                                <p class="text-muted">Database and Backend </p>
+                                                <p>Expert in making best backend and database .</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="team-member">
+                                            <div class="team-card">
+                                                <i class="fas fa-user fa-3x" style="color: #5a7c3a; margin-bottom: 1rem;"></i>
+                                                <h5>Fahad Shezad</h5>
+                                                <p class="text-muted">Front End Expert</p>
+                                                <p>He created a realistic, clean, and user-friendly interface to provide a smooth user experience.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Contact Section -->
+                            <div class="mb-5">
+                                <h4 class="section-title text-center">Contact Us</h4>
+                                <div class="feature-card">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <h5><i class="fas fa-envelope" style="color: #5a7c3a;"></i> Email</h5>
+                                            <p>support@plantrecommendation.com</p>
+                                            
+                                            <h5><i class="fas fa-phone" style="color: #5a7c3a;"></i> Phone</h5>
+                                            <p>+92 300 1234567</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h5><i class="fas fa-map-marker-alt" style="color: #5a7c3a;"></i> Address</h5>
+                                            <p>National Textile University<br>Faisalabad, Pakistan</p>
+                                            
+                                            <h5><i class="fas fa-globe" style="color: #5a7c3a;"></i> Website</h5>
+                                            <p>www.plantrecommendation.com</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function loadUserData() {
+            const userData = localStorage.getItem('currentUser');
+            if (!userData) return;
+
+            try {
+                window.currentUser = JSON.parse(userData);
+                
+                // Update user info display using consistent function
+                if (typeof updateUserInfoDisplay === 'function') {
+                    updateUserInfoDisplay();
+                } else {
+                    // Fallback for about page
+                    const currentUser = window.currentUser;
+                    const userTypeEl = document.getElementById('userType');
+                    const usernameEl = document.getElementById('username');
+
+                    console.log('About page - Found userTypeEl:', userTypeEl);
+                    console.log('About page - Found usernameEl:', usernameEl);
+                    console.log('About page - Current user data:', currentUser);
+
+                    if (userTypeEl) {
+                        if (currentUser && (currentUser.user_type || currentUser.type)) {
+                            const userType = (currentUser.user_type || currentUser.type).toString();
+                            userTypeEl.textContent = userType.charAt(0).toUpperCase() + userType.slice(1);
+                            console.log('About page - Updated userType display to:', userType);
+                        } else {
+                            userTypeEl.textContent = '';
+                            console.log('About page - No user type found');
+                        }
+                    } else {
+                        console.log('About page - userType element not found');
+                    }
+
+                    if (usernameEl) {
+                        if (currentUser && currentUser.username) {
+                            usernameEl.textContent = currentUser.username;
+                            console.log('About page - Updated username display to:', currentUser.username);
+                        } else {
+                            usernameEl.textContent = '';
+                            console.log('About page - No username found');
+                        }
+                    } else {
+                        console.log('About page - username element not found');
+                    }
+                }
+            } catch (e) {
+                console.error('About page - Error loading user data:', e);
+            }
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'index.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', loadUserData);
+    </script>
+
+    <!-- Chatbot UI -->
+    <div id="chatbotIcon" class="chatbot-icon" style="display: none;">
+        <i class="fas fa-seedling"></i>
+    </div>
+    
+    <div id="chatbotContainer" class="chatbot-container" style="display: none;">
+        <div class="chatbot-header">
+            <h5><i class="fas fa-seedling"></i> AgriMate</h5>
+            <button id="closeChatbot" class="btn-close"></button>
+        </div>
+        <div id="chatbotMessages" class="chatbot-messages">
+            <div class="bot-message">
+                Kheti ke sawalon ka jawab dunga. Kya poochna chahte hain?
+            </div>
+            <div class="bot-message">
+                Aap pooch sakte hain: "Who developed you?" ya "Tujay kis na bnaya?"
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Aapka sawal yahan likhein..." />
+            <button id="sendMessage" class="btn btn-success">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

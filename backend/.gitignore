@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+uploads/
+data/
+.DS_Store
+*.log
+venv/
+.vscode/
